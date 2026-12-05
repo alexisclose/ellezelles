@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Flyer A5 — Maison l’Amitié</title>
+<!-- Reclameflyer A5, enkelzijdig. PDF maken: zie LEESMIJ.txt -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,SOFT,WONK,opsz,wght@0,0..100,0..1,9..144,300..500;1,0..100,0..1,9..144,300..500&family=Quattrocento+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: 148mm 210mm; margin: 0; }
+  :root {
+    --teal: #006666; --dark: #162725; --gold: #eab668; --cream: #fff0d9;
+    --head: "Fraunces", Georgia, serif;
+    --body: "Quattrocento Sans", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: var(--body); color: var(--dark); }
+  @media screen { body { background: #ccc; padding: 10mm 0; } .blad { margin: 0 auto; box-shadow: 0 2mm 8mm rgba(0,0,0,.25); } }
+
+  .blad { width: 148mm; height: 210mm; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+  .kop__titel, .woorden, .iconen span, .voet__titel {
+    font-family: var(--head); font-variation-settings: "SOFT" 60, "WONK" 1; }
+
+  /* ---- grote foto ---- */
+  .kop { position: relative; height: 89mm; flex: none;
+    background: url(../images/foto/hero-luchtfoto.jpg) center 62% / cover; }
+  .kop::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(22,39,37,.6) 0%, rgba(22,39,37,0) 30%, rgba(22,39,37,0) 52%, rgba(22,39,37,.85) 100%); }
+  .kop__logo { position: absolute; z-index: 1; top: 7mm; left: 50%; transform: translateX(-50%); width: 64mm; }
+  .kop__tekst { position: absolute; z-index: 1; left: 0; right: 0; bottom: 7mm; text-align: center; color: #fff; }
+  .kop__boven { font-size: 7.6pt; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+  .kop__titel { margin-top: 1.5mm; font-weight: 400; font-size: 29pt; line-height: 1; letter-spacing: -.01em; }
+
+  /* ---- vier woorden ---- */
+  .woorden { flex: none; height: 11mm; display: flex; align-items: center; justify-content: center; gap: 3mm;
+    background: var(--cream); color: var(--teal); font-style: italic; font-size: 12pt; }
+  .woorden i { font-style: normal; color: var(--gold); font-size: 9pt; }
+
+  /* ---- fotomozaiek ---- */
+  .mozaiek { flex: none; height: 55mm; display: grid; gap: 1.2mm; padding-top: 1.2mm;
+    grid-template-columns: 1.5fr 1fr 1fr; grid-template-rows: 1fr 1fr; }
+  .mozaiek figure { position: relative; overflow: hidden; }
+  .mozaiek figure:first-child { grid-row: span 2; }
+  .mozaiek img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mozaiek figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 4mm 2mm 1.4mm;
+    color: #fff; font-size: 7pt; font-weight: 700; letter-spacing: .03em;
+    background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.55)); }
+
+  /* ---- iconen ---- */
+  .iconen { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; padding: 0 6mm; }
+  .iconen li { list-style: none; text-align: center; }
+  .iconen svg { width: 9mm; height: 9mm; padding: 1.9mm; border-radius: 50%; background: var(--cream);
+    fill: none; stroke: var(--teal); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .iconen span { display: block; margin-top: 1.2mm; font-size: 9.5pt; line-height: 1.15; }
+
+  /* ---- contact ---- */
+  .voet { flex: none; background: var(--dark); color: #fff; padding: 5mm 8mm; display: flex; align-items: center; gap: 6mm; }
+  .voet__tekst { flex: 1; }
+  .voet__tekst .voet__titel { margin-top: 0; font-size: 16pt; line-height: 1.1; color: #fff; opacity: 1; }
+  .voet__titel em { color: var(--gold); font-style: italic; }
+  .voet__tekst p { margin-top: 2mm; font-size: 8.4pt; line-height: 1.5; opacity: .92; }
+  .voet__qr { flex: none; text-align: center; }
+  .voet__qr div { background: #fff; padding: 1.5mm; width: 21mm; height: 21mm; }
+  .voet__qr img { width: 100%; height: 100%; display: block; }
+  .voet__qr span { display: block; margin-top: 1.2mm; font-size: 6.4pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="blad">
+
+  <header class="kop">
+    <img class="kop__logo" src="../images/logo/logo-licht.png" alt="Maison l’Amitié">
+    <div class="kop__tekst">
+      <p class="kop__boven">Vakantiewoning · Pays des Collines</p>
+      <h1 class="kop__titel">Thuiskomen in Ellezelles</h1>
+    </div>
+  </header>
+
+  <p class="woorden">Logeren <i>◆</i> Samenkomen <i>◆</i> Wandelen <i>◆</i> Genieten</p>
+
+  <div class="mozaiek">
+    <figure><img src="../images/foto/blok-zwembad.jpg" alt=""><figcaption>Binnenzwembad</figcaption></figure>
+    <figure><img src="../images/foto/blok-woonkamer.jpg" alt=""><figcaption>Woonkamer met open haard</figcaption></figure>
+    <figure><img src="../images/foto/kaart-tafel.jpg" alt=""><figcaption>Aan tafel met tien</figcaption></figure>
+    <figure><img src="../images/foto/galerij-07.jpg" alt=""><figcaption>Vijf slaapkamers</figcaption></figure>
+    <figure><img src="../images/foto/blok-tuin.jpg" alt=""><figcaption>Omheinde tuin</figcaption></figure>
+  </div>
+
+  <ul class="iconen">
+    <li><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.6.3 4.5 2.8 4.5 5.8"/></svg><span>Tot 10<br>personen</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 15h18M3 18v2M21 18v2"/><path d="M6 9V7a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1v2M12.5 9V7a1 1 0 0 1 1-1H17a1 1 0 0 1 1 1v2"/></svg><span>5<br>slaapkamers</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M8 14V5.5a1.5 1.5 0 0 1 3 0M14 14V5.5a1.5 1.5 0 0 1 3 0M8 8h6M8 11h6"/><path d="M2 17c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 21c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg><span>Binnen-<br>zwembad</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M12 22v-8"/><path d="M12 3a6 6 0 0 0-6 6c0 3.3 2.7 5.5 6 5.5s6-2.2 6-5.5a6 6 0 0 0-6-6z"/><path d="M8 22h8"/></svg><span>Tuin met<br>zicht op heuvels</span></li>
+  </ul>
+
+  <footer class="voet">
+    <div class="voet__tekst">
+      <p class="voet__titel">Het hele huis <em>voor u alleen</em></p>
+      <p>Vieux Moulin 13, 7890 Wodecq (Ellezelles)<br>
+         ellezelles.vercel.app · nadecorte@gmail.com</p>
+    </div>
+    <div class="voet__qr">
+      <div><img src="qr-reserveren.svg" alt="QR-code naar de reservatiepagina"></div>
+      <span>Bekijk wat vrij is</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
