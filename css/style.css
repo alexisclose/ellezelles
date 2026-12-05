@@ -633,10 +633,13 @@ p{margin:0 0 1.1em}
 .kamer--groot .kamer__naam{font-size:clamp(1.6rem,2.4vw,2.1rem)}
 /* algemeen blok 'Badkamer en wc' onder de kamers */
 .kamers__gedeeld{
-  display:grid;grid-template-columns:1fr 2fr;align-items:center;
+  display:grid;grid-template-columns:1.2fr 1fr;align-items:center;
   background:var(--grey);
 }
 .kamers__gedeeld .kamer__tekst{padding:28px 36px}
+/* twee staande foto's naast elkaar (douche + wc, lavabo) */
+.kamers__gedeeld .kamer__fotos{grid-template-columns:1fr 1fr}
+.kamers__gedeeld .kamer__fotos img{aspect-ratio:3/4}
 .kamers__gedeeld .kamer__lijst li{font-size:1rem}
 @media (max-width:1000px){
   .kamers__raster{grid-template-columns:repeat(2,1fr)}
