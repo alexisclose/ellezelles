@@ -103,11 +103,11 @@
              Wilt u een verblijf boeken? Dat doet u via <a href="reserveren.html#beschikbaarheid">Reserveren</a>.</p>
         </div>
 
-        <!-- VERZENDEN — via Netlify Forms, net als het reserveringsformulier
+        <!-- VERZENDEN — via api/aanvraag.js, net als het reserveringsformulier
              (zie de uitleg in reserveren.html). Dit formulier heet 'contact'. -->
         <form class="formulier__form" id="contactform" name="contact" method="post"
-              data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
-          <input type="hidden" name="form-name" value="contact">
+              action="/api/aanvraag" novalidate>
+          <input type="hidden" name="formulier" value="contact">
           <input type="hidden" name="subject" id="mailonderwerp" value="Vraag via de website">
           <p class="sr-only" aria-hidden="true"><label>Niet invullen: <input name="bot-field" tabindex="-1"></label></p>
 
@@ -199,6 +199,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=31"></script>
+<script src="js/main.js?v=32"></script>
 </body>
 </html>

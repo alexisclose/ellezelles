@@ -94,10 +94,9 @@
 
   /* ---- 5. Reserverings- en contactformulier ----
      Beide heten #contactform: met aankomst/vertrek (reserveren.html) of
-     zonder (contact.html). Verstuurt naar Netlify Forms (zie de uitleg in
-     reserveren.html) zonder
-     de pagina te verlaten. Netlify mailt het bericht door naar de eigenaar,
-     met het hier samengestelde onderwerp. */
+     zonder (contact.html). Verstuurt naar /api/aanvraag (api/aanvraag.js)
+     zonder de pagina te verlaten. Die mailt het bericht vanuit de Gmail van
+     de eigenaar naar haarzelf, met het hier samengestelde onderwerp. */
   var contactform = document.getElementById('contactform');
   if (contactform) {
     var melding = document.getElementById('formmelding');
@@ -128,21 +127,29 @@
 
       verstuurknop.disabled = true;
       toonMelding('Bezig met versturen…');
-      fetch('/', {
+      fetch('/api/aanvraag', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams(new FormData(contactform)).toString()
       })
         .then(function (r) {
-          if (!r.ok) throw new Error(r.status);
+          if (!r.ok) {
+            // bij 400 zegt de server wat er mis is (bv. ongeldig e-mailadres)
+            return r.json().catch(function () { return {}; }).then(function (b) {
+              var f = new Error(r.status);
+              if (r.status === 400 && b.fout) f.melding = b.fout;
+              throw f;
+            });
+          }
           contactform.reset();
           toonMelding(aanvraag
             ? 'Bedankt! Uw aanvraag is verstuurd. U krijgt zo snel mogelijk een antwoord per e-mail. ' +
               'Let op: uw verblijf is pas vast na onze bevestiging.'
             : 'Bedankt! Uw bericht is verstuurd. U krijgt zo snel mogelijk een antwoord per e-mail.');
         })
-        .catch(function () {
-          toonMelding('Het versturen is niet gelukt. Probeer het later opnieuw, ' +
+        .catch(function (fout) {
+          toonMelding(fout && fout.melding ? fout.melding :
+            'Het versturen is niet gelukt. Probeer het later opnieuw, ' +
             'of mail ons rechtstreeks via het adres hierboven.');
         })
         .then(function () { verstuurknop.disabled = false; });

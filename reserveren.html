@@ -122,19 +122,14 @@
         </div>
 
         <!-- ================================================================
-             VERZENDEN — via Netlify Forms (gratis tot 100 berichten/maand).
-             Netlify herkent dit formulier bij elke deploy aan data-netlify.
-             Eenmalig instellen in het Netlify-dashboard van de site:
-               1. Forms > 'Enable form detection' aanzetten en opnieuw deployen
-               2. Forms > Form notifications > Add notification >
-                  Email notification: het e-mailadres van de eigenaar
-             Elke aanvraag komt dan als e-mail binnen; 'Beantwoorden' gaat
-             naar het e-mailadres dat de gast invulde.
+             VERZENDEN — via api/aanvraag.js (Vercel): elke aanvraag komt als
+             e-mail in de Gmail van de eigenaar; 'Beantwoorden' gaat naar het
+             e-mailadres dat de gast invulde. Instellen: zie de uitleg daar.
              Lokaal (localhost) werkt het versturen niet, alleen online.
              ================================================================ -->
         <form class="formulier__form" id="contactform" name="aanvraag" method="post"
-              data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
-          <input type="hidden" name="form-name" value="aanvraag">
+              action="/api/aanvraag" novalidate>
+          <input type="hidden" name="formulier" value="aanvraag">
           <input type="hidden" name="subject" id="mailonderwerp" value="Aanvraag verblijf">
           <input type="hidden" name="nachten" id="nachten" value="">
           <p class="sr-only" aria-hidden="true"><label>Niet invullen: <input name="bot-field" tabindex="-1"></label></p>
@@ -259,6 +254,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=31"></script>
+<script src="js/main.js?v=32"></script>
 </body>
 </html>

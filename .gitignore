@@ -8,3 +8,6 @@ $RECYCLE.BIN/
 
 # macOS
 .DS_Store
+
+# npm (Vercel installeert zelf)
+node_modules/
