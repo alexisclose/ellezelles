@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Folder A5 — Maison l’Amitié</title>
+<!-- Foldertje A5, enkelzijdig. PDF maken: zie drukwerk/LEESMIJ.txt -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:SOFT,WONK,opsz,wght@0..100,0..1,9..144,300..500&family=Quattrocento+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: 148mm 210mm; margin: 0; }
+  :root {
+    --teal: #006666; --dark: #162725; --gold: #eab668; --gold-dark: #d79f4d;
+    --cream: #fff0d9; --grey: #f4f4f4; --text: #333; --soft: #6b6b6b;
+    --head: "Fraunces", Georgia, serif;
+    --body: "Quattrocento Sans", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: var(--body); color: var(--text); font-size: 8.6pt; line-height: 1.42; }
+  @media screen { body { background: #ccc; padding: 10mm 0; } .blad { margin: 0 auto; box-shadow: 0 2mm 8mm rgba(0,0,0,.25); } }
+
+  .blad { width: 148mm; height: 210mm; overflow: hidden; background: #fff; display: flex; flex-direction: column; position: relative; }
+
+  /* ---- bovenaan: luchtfoto met logo ---- */
+  .kop { position: relative; height: 60mm; flex: none;
+    background: url(../images/foto/hero-luchtfoto.jpg) center 60% / cover; }
+  .kop::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(22,39,37,.55) 0%, rgba(22,39,37,0) 32%, rgba(22,39,37,0) 50%, rgba(22,39,37,.82) 100%); }
+  .kop__logo { position: absolute; z-index: 1; top: 6mm; left: 9mm; width: 56mm; }
+  .kop__tekst { position: absolute; z-index: 1; left: 9mm; right: 9mm; bottom: 6mm; color: #fff; }
+  .kop__titel { font-family: var(--head); font-variation-settings: "SOFT" 60, "WONK" 1; font-weight: 400;
+    font-size: 22pt; line-height: 1.05; letter-spacing: -.01em; }
+  .kop__sub { margin-top: 2mm; font-size: 9pt; letter-spacing: .02em; opacity: .95; }
+
+  /* ---- midden ---- */
+  .inhoud { flex: 1; padding: 5mm 9mm 0; display: flex; flex-direction: column; gap: 3.6mm; }
+  .intro { font-size: 9.2pt; line-height: 1.48; }
+  .intro strong { color: var(--teal); }
+
+  .kenmerken { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 1.2mm; }
+  .kenmerken li { list-style: none; background: var(--cream); color: var(--dark); border-radius: 10mm;
+    padding: .9mm 2.3mm; font-size: 7.3pt; font-weight: 700; white-space: nowrap; }
+
+  .fotos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4mm; height: 23mm; }
+  .fotos figure { position: relative; overflow: hidden; }
+  .fotos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fotos figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 3.5mm 1.6mm 1.1mm;
+    color: #fff; font-size: 6.6pt; font-weight: 700; letter-spacing: .02em;
+    background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.6)); }
+
+  .kolommen { margin-bottom: 3mm; display: grid; grid-template-columns: 1.08fr 1fr; gap: 6mm; }
+  .kolommen h2 { font-family: var(--head); font-variation-settings: "SOFT" 60, "WONK" 1; font-weight: 400;
+    font-size: 12.5pt; color: var(--dark); margin-bottom: 1.6mm; }
+  .lijst li { list-style: none; position: relative; padding-left: 3.6mm; margin-bottom: .7mm; }
+  .lijst li::before { content: ""; position: absolute; left: .4mm; top: 1.5mm; width: 1.5mm; height: 1.5mm;
+    border-radius: 50%; background: var(--gold); }
+
+  .tarief { width: 100%; border-collapse: collapse; }
+  .tarief td { padding: 1mm 0; border-bottom: .25mm solid #e3e3e3; vertical-align: baseline; }
+  .tarief td:first-child strong { display: block; color: var(--dark); }
+  .tarief td:first-child span { color: var(--soft); font-size: 7.4pt; }
+  .tarief td:last-child { text-align: right; font-family: var(--head); font-size: 11.5pt; color: var(--teal); white-space: nowrap; }
+  .tarief__extra { margin-top: 1.5mm; font-size: 7.1pt; color: var(--soft); line-height: 1.35; }
+
+  /* ---- onderaan: contact ---- */
+  .voet { flex: none; margin-top: auto; background: var(--dark); color: #fff;
+    padding: 4mm 9mm; display: flex; align-items: center; gap: 6mm; }
+  .voet__tekst { flex: 1; }
+  .voet__titel { font-family: var(--head); font-variation-settings: "SOFT" 60, "WONK" 1; font-size: 13pt;
+    color: var(--gold); margin-bottom: 1.2mm; }
+  .voet__tekst p { font-size: 8.4pt; line-height: 1.5; }
+  .voet__qr { flex: none; text-align: center; }
+  .voet__qr div { background: #fff; padding: 1.6mm; width: 21mm; height: 21mm; }
+  .voet__qr img { width: 100%; height: 100%; display: block; }
+  .voet__qr span { display: block; margin-top: 1.2mm; font-size: 6.6pt; letter-spacing: .04em; text-transform: uppercase; color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="blad">
+
+  <header class="kop">
+    <img class="kop__logo" src="../images/logo/logo-licht.png" alt="Maison l’Amitié">
+    <div class="kop__tekst">
+      <h1 class="kop__titel">Thuiskomen in Ellezelles</h1>
+      <p class="kop__sub">Vakantiewoning voor 10 personen in de Pays des Collines</p>
+    </div>
+  </header>
+
+  <main class="inhoud">
+    <p class="intro">
+      <strong>Maison l’Amitié</strong> is een ruime vakantiewoning op wandelafstand van Wodecq,
+      een pittoresk fusiedorp van Ellezelles. Met familie, vrienden of collega’s hebt u het hele
+      huis voor u alleen, midden in de heuvels van de Pays des Collines.
+    </p>
+
+    <ul class="kenmerken">
+      <li>5 slaapkamers</li>
+      <li>Max. 10 personen</li>
+      <li>Binnenzwembad</li>
+      <li>Omheinde tuin</li>
+      <li>6 parkeerplaatsen</li>
+    </ul>
+
+    <div class="fotos">
+      <figure><img src="../images/foto/blok-zwembad.jpg" alt=""><figcaption>Binnenzwembad</figcaption></figure>
+      <figure><img src="../images/foto/blok-woonkamer.jpg" alt=""><figcaption>Woonkamer</figcaption></figure>
+      <figure><img src="../images/foto/kaart-tafel.jpg" alt=""><figcaption>Eettafel voor 10</figcaption></figure>
+      <figure><img src="../images/foto/galerij-07.jpg" alt=""><figcaption>Slaapkamers</figcaption></figure>
+    </div>
+
+    <div class="kolommen">
+      <section>
+        <h2>Alles inbegrepen</h2>
+        <ul class="lijst">
+          <li>Bedlinnen, keuken- en badhanddoeken</li>
+          <li>Volledig uitgeruste keuken met Thermomix</li>
+          <li>Wasmachine en droogkast</li>
+          <li>Internet, digitale tv en Netflix</li>
+          <li>Verwarming, water, elektriciteit en brandhout</li>
+          <li>Open haard, pooltafel, terras en BBQ</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Tarieven</h2>
+        <table class="tarief">
+          <tr><td><strong>Weekend</strong><span>2 nachten, vr – zo</span></td><td>€&nbsp;1.350</td></tr>
+          <tr><td><strong>Midweek</strong><span>4 nachten, ma – vr</span></td><td>€&nbsp;1.450</td></tr>
+          <tr><td><strong>Week</strong><span>7 nachten</span></td><td>€&nbsp;1.665</td></tr>
+        </table>
+        <p class="tarief__extra">Schoonmaak €&nbsp;150 · schoolvakanties en feestdagen +&nbsp;€&nbsp;100. Aankomst vanaf 16u00.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="voet">
+    <div class="voet__tekst">
+      <p class="voet__titel">Boek uw verblijf</p>
+      <p>Vieux Moulin 13, 7890 Wodecq (Ellezelles)<br>
+         nadecorte@gmail.com<br>
+         ellezelles.vercel.app</p>
+    </div>
+    <div class="voet__qr">
+      <div><img src="qr-reserveren.svg" alt="QR-code naar de reservatiepagina"></div>
+      <span>Bekijk wat vrij is</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

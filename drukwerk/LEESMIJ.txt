@@ -1,0 +1,18 @@
+Drukwerk — Maison l'Amitié
+==========================
+
+folder-a5.html                  het foldertje (A5, enkelzijdig), zelfde lettertypes en
+                                kleuren als de website. Teksten en foto's pas je hier aan.
+folder-a5-maison-lamitie.pdf    de PDF om te printen of naar de drukker te sturen.
+qr-reserveren.svg               QR-code naar https://ellezelles.vercel.app/reserveren.html
+
+Deze map komt niet op de website (zie .vercelignore).
+
+PDF opnieuw maken na een wijziging
+  1. Start de lokale server in de websitemap:  python -m http.server 5180
+  2. Open http://localhost:5180/drukwerk/folder-a5.html in Chrome
+  3. Ctrl+P > Bestemming 'Opslaan als PDF' > Meer instellingen:
+     Papierformaat A5, Marges 'Geen', 'Achtergrondafbeeldingen' AAN, kop- en voetteksten UIT.
+
+Printen: op A5-papier, of op A4 met 'Twee pagina's per vel' en daarna doorknippen.
+Een drukkerij vraagt vaak 3 mm afloop (bleed); vraag dan een versie met afloop.
