@@ -3,7 +3,7 @@
    Leest de persoonlijke Google Agenda van de eigenaar en geeft ALLEEN data
    terug, nooit titels, namen of andere afspraken. De kleur van een
    evenement beslist:
-     Salie (lichtgroen) = bevestigde reservering  -> 'bezet'
+     Tomaat (rood)     = bevestigde reservering  -> 'bezet'
      Banaan  (geel)    = optie, nog niet bevestigd -> 'optie'
      elke andere kleur = persoonlijk, wordt genegeerd
    Een evenement zonder eigen kleur (de standaardkleur van de agenda) telt
@@ -30,9 +30,9 @@
                                  of de Agenda-ID van een aparte agenda
         Daarna opnieuw deployen.
      Optioneel, als een kleur toch een ander nummer blijkt te hebben:
-          KLEUR_BEVESTIGD (standaard 2) en KLEUR_OPTIE (standaard 5).
-        Google nummert de 11 evenementkleuren van 1 t/m 11: Salie is 2,
-        Banaan is 5. Let op: 'Pistache' is een kleur van een héle agenda,
+          KLEUR_BEVESTIGD (standaard 11) en KLEUR_OPTIE (standaard 5).
+        Google nummert de 11 evenementkleuren van 1 t/m 11: Tomaat is 11,
+        Banaan is 5, Salie is 2. Let op: 'Pistache' is een kleur van een héle agenda,
         geen evenementkleur; een evenement in de standaardkleur telt niet.
      Controleren: /api/beschikbaarheid?controle toont het toegangsniveau
      (moet 'writer' zijn) en hoeveel evenementen per kleurnummer. */
@@ -41,7 +41,7 @@
 
 const crypto = require('crypto');
 
-const KLEUR_BEVESTIGD = (process.env.KLEUR_BEVESTIGD || '2').split(',').map(s => s.trim());
+const KLEUR_BEVESTIGD = (process.env.KLEUR_BEVESTIGD || '11').split(',').map(s => s.trim());
 const KLEUR_OPTIE = (process.env.KLEUR_OPTIE || '5').split(',').map(s => s.trim());
 const MAANDEN_VOORUIT = 13;
 const TIJDZONE = 'Europe/Brussels';
