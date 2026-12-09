@@ -462,15 +462,6 @@ p{margin:0 0 1.1em}
 .footer__col a:hover{border-color:var(--gold);color:var(--gold)}
 .footer__col p{font-size:.9375rem}
 
-.news-form{display:flex;gap:0;flex-wrap:wrap}
-.news-form input{
-  flex:1 1 150px;min-width:0;
-  padding:13px 14px;border:1px solid rgba(255,240,217,.3);
-  background:transparent;color:inherit;font:inherit;font-size:.9375rem;
-}
-.news-form input::placeholder{color:rgba(255,240,217,.45)}
-.news-form .btn{padding:13px 20px;font-size:.95rem}
-
 .footer__bar{border-top:1px solid rgba(255,240,217,.15);padding:20px 0}
 .footer__bar-inner{
   display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
@@ -1040,7 +1031,7 @@ p{margin:0 0 1.1em}
   .footer__merk img{height:52px}
   .header__actions .btn{display:none}   /* staat als item in het mobiele menu */
 
-  /* footer: twee linkkolommen naast elkaar, contact en nieuwsbrief eronder */
+  /* footer: menu en contact onder elkaar */
   .footer__grid{grid-template-columns:1fr}
   .footer__bar-inner{flex-direction:column;gap:10px}
 }
