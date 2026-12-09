@@ -3,8 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reserveren — Maison l’Amitié in Ellezelles</title>
+<title>Reserveren en beschikbaarheid — Maison l’Amitié in Ellezelles</title>
 <meta name="description" content="Bekijk de beschikbaarheid van vakantiewoning Maison l’Amitié in Ellezelles en vraag meteen uw verblijf aan.">
+
+<!-- SEO: canonieke link, deelkaartjes (Facebook, WhatsApp...) en gestructureerde gegevens voor Google -->
+<link rel="canonical" href="https://ellezelles.vercel.app/reserveren.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maison l’Amitié">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:title" content="Reserveren en beschikbaarheid — Maison l’Amitié in Ellezelles">
+<meta property="og:description" content="Bekijk de beschikbaarheid van vakantiewoning Maison l’Amitié in Ellezelles en vraag meteen uw verblijf aan.">
+<meta property="og:url" content="https://ellezelles.vercel.app/reserveren.html">
+<meta property="og:image" content="https://ellezelles.vercel.app/images/foto/hero-luchtfoto-2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://ellezelles.vercel.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Reserveren",
+      "item": "https://ellezelles.vercel.app/reserveren.html"
+    }
+  ]
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,7 +91,7 @@
 
   <!-- ============ 1. PAGINAHERO ============ -->
   <section class="pagehero">
-    <img class="pagehero__img" src="images/foto/hero-luchtfoto-2.jpg" alt="Het huis met tuin en zwembadgebouw vanuit de lucht">
+    <img class="pagehero__img" fetchpriority="high" src="images/foto/hero-luchtfoto-2.jpg" alt="Het huis met tuin en zwembadgebouw vanuit de lucht">
     <div class="pagehero__overlay"></div>
     <div class="pagehero__content">
       <h1>Reserveren</h1>

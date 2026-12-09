@@ -3,8 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tarieven — Maison l’Amitié in Ellezelles</title>
+<title>Tarieven vakantiewoning in Ellezelles — Maison l’Amitié</title>
 <meta name="description" content="Tarieven van vakantiewoning Maison l’Amitié in Ellezelles: weekend, midweek of een hele week, met toeslagen en uurregeling.">
+
+<!-- SEO: canonieke link, deelkaartjes (Facebook, WhatsApp...) en gestructureerde gegevens voor Google -->
+<link rel="canonical" href="https://ellezelles.vercel.app/tarieven.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maison l’Amitié">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:title" content="Tarieven vakantiewoning in Ellezelles — Maison l’Amitié">
+<meta property="og:description" content="Tarieven van vakantiewoning Maison l’Amitié in Ellezelles: weekend, midweek of een hele week, met toeslagen en uurregeling.">
+<meta property="og:url" content="https://ellezelles.vercel.app/tarieven.html">
+<meta property="og:image" content="https://ellezelles.vercel.app/images/foto/hero-luchtfoto.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://ellezelles.vercel.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tarieven",
+      "item": "https://ellezelles.vercel.app/tarieven.html"
+    }
+  ]
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,7 +91,7 @@
 
   <!-- ============ 1. PAGINAHERO ============ -->
   <section class="pagehero">
-    <img class="pagehero__img" src="images/foto/hero-luchtfoto.jpg" alt="Het huis en de tuin vanuit de lucht">
+    <img class="pagehero__img" fetchpriority="high" src="images/foto/hero-luchtfoto.jpg" alt="Het huis en de tuin vanuit de lucht">
     <div class="pagehero__overlay"></div>
     <div class="pagehero__content">
       <h1>Tarieven</h1>
