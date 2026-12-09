@@ -4,7 +4,7 @@ Drukwerk — Maison l'Amitié
 flyer-a5.html                   de reclameflyer (A5, enkelzijdig, zonder prijzen), zelfde
                                 lettertypes en kleuren als de website. Teksten en foto's pas je hier aan.
 flyer-a5-maison-lamitie.pdf     de PDF om te printen of naar de drukker te sturen.
-qr-reserveren.svg               QR-code naar https://ellezelles.vercel.app/reserveren.html
+qr-reserveren.svg               QR-code naar https://www.maisonlamitie.be/reserveren.html
 
 Deze map komt niet op de website (zie .vercelignore).
 
