@@ -110,7 +110,7 @@ async function haalEvenementen(token, kalenderId, van, tot) {
         timeMax: tot.toISOString(),
         singleEvents: 'true',
         maxResults: '2500',
-        fields: 'accessRole,nextPageToken,items(start,end,colorId,status)',
+        fields: 'accessRole,nextPageToken,items(start,end,colorId,eventLabelId,status)',
         ...(pagina ? { pageToken: pagina } : {})
       });
     const r = await fetch(url, { headers: { Authorization: 'Bearer ' + token } });
@@ -121,6 +121,26 @@ async function haalEvenementen(token, kalenderId, van, tot) {
     pagina = data.nextPageToken || '';
   } while (pagina);
   return items;
+}
+
+/* Sinds 2026 bewaart Google kleuren ook als 'label' (eventLabelId), met een
+   eigen kleurcode per agenda. Geeft { labelId: '#rrggbb' }; lukt het niet,
+   dan een leeg lijstje met de reden, zodat de kalender blijft werken. */
+async function haalLabels(token, kalenderId) {
+  const labels = {};
+  try {
+    const r = await fetch('https://www.googleapis.com/calendar/v3/calendars/' +
+      encodeURIComponent(kalenderId) + '?fields=labelProperties',
+      { headers: { Authorization: 'Bearer ' + token } });
+    if (!r.ok) return { labels, status: r.status };
+    const data = await r.json();
+    for (const l of (data.labelProperties && data.labelProperties.eventLabels) || []) {
+      labels[l.id] = String(l.backgroundColor || '').toLowerCase();
+    }
+    return { labels, status: r.status };
+  } catch (e) {
+    return { labels, status: 0 };
+  }
 }
 
 // 'JJJJ-MM-DD' van een tijdstip, in Belgische tijd
@@ -217,8 +237,16 @@ module.exports = async function handler(req, res) {
         const k = ev.colorId || 'geen';
         kleuren[k] = (kleuren[k] || 0) + 1;
       }
+      // labels: alleen kleurcodes en aantallen, geen namen
+      const { labels, status } = await haalLabels(token, kalenderId);
+      const labelkleuren = {};
+      for (const ev of items) {
+        if (!ev.eventLabelId) continue;
+        const k = (labels[ev.eventLabelId] || 'onbekend') + ' / nummer ' + (ev.colorId || 'geen');
+        labelkleuren[k] = (labelkleuren[k] || 0) + 1;
+      }
       res.setHeader('Cache-Control', 'no-store');
-      return res.status(200).json(Object.assign({ toegang: items.toegang, gelezen: items.length, kleuren }, antwoord));
+      return res.status(200).json(Object.assign({ toegang: items.toegang, gelezen: items.length, kleuren, labelkleuren, labelpalet: Object.values(labels), labelstatus: status }, antwoord));
     }
     // 5 minuten bewaren op Vercel, zodat Google niet bij elk bezoek gevraagd wordt
     res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
