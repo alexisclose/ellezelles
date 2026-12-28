@@ -160,9 +160,7 @@
      De data komen van /api/beschikbaarheid (api/beschikbaarheid.js, met de
      uitleg om in te stellen). Die leest de Google Agenda van de eigenaar en
      geeft alleen nachten terug: { bezet: [{van, tot}], optie: [{van, tot}] }
-     met 'tot' exclusief (de vertrekdag blijft vrij voor de volgende gast).
-     Staat er vertrek: true bij, dan is 'tot' een vertrekdag: half gekleurd,
-     maar nog te kiezen als aankomstdag (aankomst vanaf 16u).
+     met 'tot' exclusief: de dag na de laatste dag die in de agenda staat.
        bezet = bevestigd (Tomaat) -> niet te kiezen
        optie = nog niet bevestigd (Banaan) -> wel te kiezen, met een opmerking
      Gasten kunnen in de kalender een periode kiezen; die komt dan in het
@@ -178,7 +176,6 @@
     var pijlen = kalender.querySelectorAll('.kalender__pijl');
     var bezet = {};          // { 'JJJJ-MM-DD': true } — bevestigd
     var optie = {};          // { 'JJJJ-MM-DD': true } — in optie
-    var vertrekdag = {};     // { 'JJJJ-MM-DD': 'bezet' of 'optie' } — vorige gast vertrekt
     var verschuiving = 0;    // aantal maanden vooruit gebladerd
     var breed = window.matchMedia('(min-width: 760px)');
 
@@ -194,18 +191,17 @@
       var p = tekst.split('-');
       return new Date(+p[0], +p[1] - 1, +p[2]);
     }
-    function markeer(lijst, doel, soort) {  // [{van, tot}] met tot exclusief
+    function markeer(lijst, doel) {  // [{van, tot}] met tot exclusief
       (lijst || []).forEach(function (p) {
         if (!p || !p.van || !p.tot) return;
         for (var d = leesDatum(p.van), tot = leesDatum(p.tot); d < tot; d.setDate(d.getDate() + 1)) {
           doel[sleutel(d)] = true;
         }
-        if (p.vertrek && vertrekdag[p.tot] !== 'bezet') vertrekdag[p.tot] = soort;
       });
     }
     function verwerk(data) {
-      markeer(data.bezet, bezet, 'bezet');
-      markeer(data.optie, optie, 'optie');
+      markeer(data.bezet, bezet);
+      markeer(data.optie, optie);
     }
     function isOptie(d) { var s = sleutel(d); return !!optie[s] && !bezet[s]; }
     function periodeInOptie(van, tot) {
@@ -342,17 +338,13 @@
         var klikbaar = kiesbaar(d);
         var inOptie = !voorbij && !isBezet && isOptie(d);
         var klassen = [voorbij ? 'is-voorbij' : (isBezet ? 'is-bezet' : (inOptie ? 'is-optie' : 'is-vrij'))];
-        // vertrekdag van een vorige gast: half gekleurd, tenzij de dag zelf al (even zwaar) bezet is
-        var half = !voorbij && !isBezet && !(inOptie && vertrekdag[s] === 'optie') && vertrekdag[s];
-        if (half) klassen.push('is-half', 'is-half--' + half);
         var rol = '';
         if (keuze.aankomst && s === sleutel(keuze.aankomst)) { klassen.push('is-aankomst'); rol = ' — aankomst'; }
         if (keuze.vertrek && s === sleutel(keuze.vertrek)) { klassen.push('is-vertrek'); rol = ' — vertrek'; }
         if (keuze.vertrek && d > keuze.aankomst && d < keuze.vertrek) klassen.push('is-binnen');
         if (!voorbij && !isBezet && !klikbaar) klassen.push('is-uit');
         var label = d.toLocaleDateString('nl-BE', { day: 'numeric', month: 'long' }) +
-          (voorbij ? '' : (isBezet ? ' — bezet' : (inOptie ? ' — in optie' : ' — vrij') +
-            (half ? ', vertrekdag van een andere gast, aankomst vanaf 16 uur' : ''))) + rol;
+          (voorbij ? '' : (isBezet ? ' — bezet' : (inOptie ? ' — in optie' : ' — vrij'))) + rol;
 
         if ((leeg + n - 1) % 7 === 0 && n > 1) html += '</tr><tr>';
         html += '<td class="' + klassen.join(' ') + '">' + (klikbaar
@@ -449,12 +441,12 @@
       };
       klaar({
         bezet: [
-          { van: dag(3), tot: dag(6), vertrek: true },
+          { van: dag(3), tot: dag(6) },
           { van: dag(12), tot: dag(19) },
           { van: dag(26), tot: dag(35) }
         ],
         optie: [
-          { van: dag(8), tot: dag(11), vertrek: true },
+          { van: dag(8), tot: dag(11) },
           { van: dag(40), tot: dag(44) }
         ]
       });

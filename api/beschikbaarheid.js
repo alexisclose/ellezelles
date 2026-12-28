@@ -160,14 +160,12 @@ function plusDag(datum) {
   return d.toISOString().slice(0, 10);
 }
 
-/* Een evenement -> de bezette nachten { van, tot }, tot exclusief
-   (= vertrekdag, die blijft vrij als aankomstdag).
-     hele dag(en): van startdatum tot einddatum (Google: einde exclusief)
-     met uren:     van de dag van aankomst tot de dag van vertrek; valt alles
-                   op één dag, dan telt die ene nacht.
-   Met uren over meerdere dagen komt er vertrek: true bij: de site toont de
-   dag 'tot' dan als vertrekdag (half gekleurd, 's middags weer vrij). Eindigt
-   het om middernacht, dan is er die dag niemand meer en blijft hij vrij. */
+/* Een evenement -> de bezette dagen { van, tot }, tot exclusief (= de dag
+   NA de laatste bezette dag). Precies de dagen die in de agenda staan:
+   9 t.e.m. 11 juli = 9, 10 en 11 bezet, met uren of als 'Hele dag'.
+     hele dag(en): Google geeft het einde al exclusief
+     met uren:     ook de laatste dag telt volledig mee, behalve als het
+                   evenement om middernacht eindigt (dan stopt het de dag ervoor) */
 function nachten(ev) {
   if (ev.start.date && ev.end && ev.end.date) {
     return { van: ev.start.date, tot: ev.end.date };
@@ -175,8 +173,8 @@ function nachten(ev) {
   if (ev.start.dateTime && ev.end && ev.end.dateTime) {
     const van = datumBrussel(ev.start.dateTime);
     const tot = datumBrussel(ev.end.dateTime);
-    if (tot <= van) return { van, tot: plusDag(van) };
-    return uurBrussel(ev.end.dateTime) === '00:00' ? { van, tot } : { van, tot, vertrek: true };
+    const middernacht = tot > van && uurBrussel(ev.end.dateTime) === '00:00';
+    return { van, tot: middernacht ? tot : plusDag(tot) };
   }
   return null;
 }

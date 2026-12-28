@@ -802,10 +802,6 @@ p{margin:0 0 1.1em}
 }
 .kalender__tabel td button:hover{box-shadow:inset 0 0 0 2px var(--teal)}
 .kalender__tabel td.is-uit{background:transparent;color:#bdbdbd}
-/* vertrekdag van een vorige gast: ochtend nog bezet, vanaf 16u weer vrij */
-.kalender__tabel td.is-half--bezet,
-.kalender__stip--half{background-image:linear-gradient(to bottom right,var(--bezet) 36%,transparent 37%)}
-.kalender__tabel td.is-half--optie{background-image:linear-gradient(to bottom right,var(--optie) 36%,transparent 37%)}
 .kalender__tabel td.is-binnen{background:rgba(0,102,102,.16)}
 .kalender__tabel td.is-aankomst,
 .kalender__tabel td.is-vertrek{background:var(--teal);color:#fff;text-decoration:none;font-weight:700}
