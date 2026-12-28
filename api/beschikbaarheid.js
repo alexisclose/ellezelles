@@ -149,6 +149,11 @@ function datumBrussel(tijdstip) {
     timeZone: TIJDZONE, year: 'numeric', month: '2-digit', day: '2-digit'
   }).format(new Date(tijdstip));
 }
+function uurBrussel(tijdstip) {
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone: TIJDZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  }).format(new Date(tijdstip));
+}
 function plusDag(datum) {
   const d = new Date(datum + 'T12:00:00Z');
   d.setUTCDate(d.getUTCDate() + 1);
@@ -159,16 +164,19 @@ function plusDag(datum) {
    (= vertrekdag, die blijft vrij als aankomstdag).
      hele dag(en): van startdatum tot einddatum (Google: einde exclusief)
      met uren:     van de dag van aankomst tot de dag van vertrek; valt alles
-                   op één dag, dan telt die ene nacht. */
+                   op één dag, dan telt die ene nacht.
+   Met uren over meerdere dagen komt er vertrek: true bij: de site toont de
+   dag 'tot' dan als vertrekdag (half gekleurd, 's middags weer vrij). Eindigt
+   het om middernacht, dan is er die dag niemand meer en blijft hij vrij. */
 function nachten(ev) {
   if (ev.start.date && ev.end && ev.end.date) {
     return { van: ev.start.date, tot: ev.end.date };
   }
   if (ev.start.dateTime && ev.end && ev.end.dateTime) {
     const van = datumBrussel(ev.start.dateTime);
-    let tot = datumBrussel(ev.end.dateTime);
-    if (tot <= van) tot = plusDag(van);
-    return { van, tot };
+    const tot = datumBrussel(ev.end.dateTime);
+    if (tot <= van) return { van, tot: plusDag(van) };
+    return uurBrussel(ev.end.dateTime) === '00:00' ? { van, tot } : { van, tot, vertrek: true };
   }
   return null;
 }

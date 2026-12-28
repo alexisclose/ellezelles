@@ -43,7 +43,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:SOFT,WONK,opsz,wght@0..100,0..1,9..144,300..500&family=Quattrocento+Sans:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="32x32" href="images/logo/favicon-32.png">
 <link rel="apple-touch-icon" href="images/logo/favicon-180.png">
-<link rel="stylesheet" href="css/style.css?v=48">
+<link rel="stylesheet" href="css/style.css?v=49">
 </head>
 <body>
 
@@ -108,6 +108,9 @@
            nacht, of met uren van aankomst tot vertrek) en kies de kleur:
              Tomaat   = bevestigde reservering -> 'Bezet'
              Banaan   = optie, nog niet bevestigd -> 'In optie'
+         - Met uren (bv. 9 juli 16u tot 11 juli 16u) staat de laatste dag
+           als vertrekdag: half gekleurd, en vanaf 16u vrij voor een
+           volgende gast. Bij 'Hele dag' is ook de laatste dag volledig bezet.
          - Alle andere kleuren zijn persoonlijk en komen niet op de site.
          - Binnen ongeveer 5 minuten staat het op de site.
            Evenement wissen of andere kleur = dagen weer vrij.
@@ -123,6 +126,7 @@
             <li><span class="kalender__stip"></span> Vrij</li>
             <li><span class="kalender__stip kalender__stip--optie"></span> In optie</li>
             <li><span class="kalender__stip kalender__stip--bezet"></span> Bezet</li>
+            <li><span class="kalender__stip kalender__stip--half"></span> Vertrekdag, vrij vanaf 16u</li>
           </ul>
           <button class="kalender__pijl" type="button" data-stap="1" aria-label="Volgende maand">&rarr;</button>
         </div>
@@ -275,6 +279,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=32"></script>
+<script src="js/main.js?v=33"></script>
 </body>
 </html>
